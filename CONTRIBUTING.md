@@ -12,7 +12,7 @@ you see "This file/enum/function is automatically generated. Do not edit", don't
 2. `src/wasm/mojibake.d.ts` file
 3. `src/wasm/locales.ts` file
 4. `src/rust/mojibake-sys/src/functions.rs` file
-5. `tests/example.c` and `tests/ext/cpp/example.cpp` files
+5. `tests/example.c` and `tests/cpp/example.cpp` files
 6. `API.md` file
 7. `src/mojibake.h` functions list
 8. `src/unicode.h` and `src/wasm/unicode.ts` enumerations

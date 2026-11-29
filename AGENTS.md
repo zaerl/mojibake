@@ -195,9 +195,9 @@ expected, "description")` for ordinary values and predicates and `ATT_ASSERT_STA
 - The test allocator in `tests/test.c` checks every size the library passes to realloc and free,
   counts live blocks, and can inject failures with `mjb_test_allocator_fail_after()`. Use it to
   cover out-of-memory paths of allocating APIs.
-- `tests/example.c` and `tests/ext/cpp/example.cpp` are generated from the examples in
+- `tests/example.c` and `tests/cpp/example.cpp` are generated from the examples in
   `utils/generate/functions.ts`; edit the examples there.
-- C++ wrapper tests live in `tests/ext/cpp/`, TypeScript tests in `src/wasm/tests/`, and CLI output
+- C++ wrapper tests live in `tests/cpp/`, TypeScript tests in `src/wasm/tests/`, and CLI output
   tests in `tests/shell/`.
 
 `make coverage` runs the native test binary with coverage accounting and rewrites `TESTS.md`.
@@ -238,7 +238,7 @@ Useful generation targets:
 Full generation updates generated sections or files including `src/unicode-data.h`,
 `src/unicode.h`, `src/mojibake.h`, `src/properties.c`, `src/bidi.c`, `src/locales.c`,
 `src/CMakeLists.txt`, `src/wasm/unicode.ts`, `src/wasm/locales.ts`, `src/wasm/mojibake.d.ts`,
-`API.md`, `tests/example.c`, `tests/ext/cpp/example.cpp`,
+`API.md`, `tests/example.c`, `tests/cpp/example.cpp`,
 `src/rust/mojibake-sys/src/functions.rs`, and `src/elixir/lib/mojibake/unicode_data.ex`. Follow the generated markers in those files; surrounding
 hand-written code remains editable.
 
@@ -312,7 +312,7 @@ the corresponding C module. When adding or changing a public function:
 
 1. Update its metadata, documentation, and examples in `utils/generate/functions.ts`.
 2. Update the C implementation and focused C tests.
-3. Update the C++ wrapper and `tests/ext/cpp/` when the wrapper exposes the API.
+3. Update the C++ wrapper and `tests/cpp/` when the wrapper exposes the API.
 4. Set `wasm: true` and update `src/wasm/index.ts` and `src/wasm/tests/` when the API is exposed
    through WASM.
 5. Run `make generate` so `src/mojibake.h`, `API.md`, the WASM export list, declarations, the

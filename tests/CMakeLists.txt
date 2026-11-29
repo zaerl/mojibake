@@ -85,13 +85,13 @@ endif()
 
 if(MJB_TEST_CPP_WRAPPER)
     # Add C++ test sources
-    list(APPEND TEST_SOURCES ext/cpp/break.cpp)
-    list(APPEND TEST_SOURCES ext/cpp/example.cpp)
-    list(APPEND TEST_SOURCES ext/cpp/into.cpp)
-    list(APPEND TEST_SOURCES ext/cpp/locales.cpp)
-    list(APPEND TEST_SOURCES ext/cpp/mojibake.cpp)
-    list(APPEND TEST_SOURCES ext/cpp/normalization.cpp)
-    list(APPEND TEST_SOURCES ext/cpp/strings.cpp)
+    list(APPEND TEST_SOURCES cpp/break.cpp)
+    list(APPEND TEST_SOURCES cpp/example.cpp)
+    list(APPEND TEST_SOURCES cpp/into.cpp)
+    list(APPEND TEST_SOURCES cpp/locales.cpp)
+    list(APPEND TEST_SOURCES cpp/mojibake.cpp)
+    list(APPEND TEST_SOURCES cpp/normalization.cpp)
+    list(APPEND TEST_SOURCES cpp/strings.cpp)
 endif()
 
 # Add getopt compatibility for Windows

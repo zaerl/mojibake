@@ -78,7 +78,7 @@ ${featureEnd}\
 }
 
 export function generateExampleCPP() {
-  const path = '../../tests/ext/cpp/example.cpp';
+  const path = '../../tests/cpp/example.cpp';
   let fileContent = readFileSync(path, 'utf-8');
 
   // Remove stale artifacts of examples that no longer exist.
