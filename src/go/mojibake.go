@@ -119,12 +119,13 @@ const (
 	MalformedSkip Malformed = C.MJB_MALFORMED_SKIP
 )
 
-// Version returns the Mojibake library version, such as "0.8.0".
+// Version returns the Mojibake library version, such as "0.9.0".
 func Version() string {
 	return C.GoString(C.mjb_version())
 }
 
-// VersionNumber returns the library version as a number, such as 0x000800 for 0.8.0.
+// VersionNumber returns the library version as a number, MAJOR << 8 | MINOR << 4 | REVISION, such
+// as 0x90 for 0.9.0.
 func VersionNumber() uint {
 	return uint(C.mjb_version_number())
 }

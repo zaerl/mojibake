@@ -240,6 +240,12 @@ Useful generation targets:
 - `make update-version` - update version-bearing project, package, test, and documentation files
   from `VERSION`
 
+A release's `CHANGELOG.md` section carries a `Codename:` line: the name of the codepoint whose
+number is `MJB_VERSION_NUMBER` in `src/mojibake.h` (for 0.9.0, `0x90` is U+0090 DEVICE CONTROL
+STRING). After `make update-version` and `make build`, `./mojibake.sh -V` prints it in brackets,
+as in `Mojibake v0.9.0 [DEVICE CONTROL STRING]`. Escape `<` and `>` in the changelog, as in
+`[\<control\>]`.
+
 Full generation updates generated sections or files including `src/unicode-data.h`,
 `src/unicode.h`, `src/mojibake.h`, `src/properties.c`, `src/bidi.c`, `src/locales.c`,
 `src/CMakeLists.txt`, `src/wasm/unicode.ts`, `src/wasm/locales.ts`, `src/wasm/mojibake.d.ts`,

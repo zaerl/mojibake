@@ -8,22 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Fixed
+
+## [0.9.0] - 2026-11-29
+Codename: [DEVICE CONTROL STRING]
+
+### Added
 - Go: a cgo package in `src/go` (`github.com/zaerl/mojibake/src/go`) that compiles the C library
-  with the Go code, with normalization and quick checks, locale-aware casing, case folding,
-  caseless matching, BCP 47 language tags, grapheme, word, sentence, and line-break iterators,
-  counts, prefixes, terminal width, encoding conversion with malformed-input policies, the
-  bidirectional algorithm, character data, scripts, blocks, planes, properties, text filters,
-  identifiers, emoji, collation, IDNA, confusables, resolved script sets, and Hangul. Build tags
-  leave out the optional features. It passes the Unicode normalization, segmentation, line-break,
-  bidi, collation, and IDNA conformance tests
-- A root `go.mod` for the `github.com/zaerl/mojibake` module, `make test-go`,
-  `make -C examples example-go`, and a Go CI job
-- A Go CI job on Windows, with the C sources compiled by MinGW-w64 GCC from MSYS2
+  with the Go code
 
 ### Changed
 - Moved C++ tests to `tests/cpp`
 
 ### Fixed
+- Escaped 0.8.0 codename
 
 ## [0.8.0] - 2026-11-17
 Codename: [\<control\>]
@@ -1137,7 +1138,8 @@ Codename [START OF HEADING]
 - WASM build support
 - Docker-based test environment
 
-[Unreleased]: https://github.com/zaerl/mojibake/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/zaerl/mojibake/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/zaerl/mojibake/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/zaerl/mojibake/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/zaerl/mojibake/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zaerl/mojibake/compare/v0.5.1...v0.6.0

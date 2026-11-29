@@ -378,15 +378,19 @@ test-elixir: test-data
 GO ?= go
 GO_CFLAGS ?= -O2 -g -Wall -Werror
 GO_NO_FEATURES = mojibake_no_names,mojibake_no_collation,mojibake_no_idna,mojibake_no_security
+# Go's build cache tracks only the files in src/go, not the C sources that src/go/mojibake.c
+# includes from src/, so a checksum of them goes into CGO_CFLAGS, which is part of the cache key
+GO_SOURCES_SUM = $(shell cat src/*.c src/*.h | cksum | cut -d ' ' -f 1)
+GO_CGO_CFLAGS = $(GO_CFLAGS) -DMJB_GO_SOURCES_SUM=$(GO_SOURCES_SUM)
 
 test-go: test-data
 	@unformatted="$$(gofmt -l src/go examples/go)"; \
 		if [ -n "$$unformatted" ]; then echo "gofmt needed:"; echo "$$unformatted"; exit 1; fi
-	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) vet ./src/go
-	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) vet -tags $(GO_NO_FEATURES) ./src/go
-	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) test $(ARGS) ./src/go
-	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) test -tags $(GO_NO_FEATURES) $(ARGS) ./src/go
-	cd examples/go && CGO_CFLAGS="$(GO_CFLAGS)" $(GO) vet .
+	CGO_CFLAGS="$(GO_CGO_CFLAGS)" $(GO) vet ./src/go
+	CGO_CFLAGS="$(GO_CGO_CFLAGS)" $(GO) vet -tags $(GO_NO_FEATURES) ./src/go
+	CGO_CFLAGS="$(GO_CGO_CFLAGS)" $(GO) test $(ARGS) ./src/go
+	CGO_CFLAGS="$(GO_CGO_CFLAGS)" $(GO) test -tags $(GO_NO_FEATURES) $(ARGS) ./src/go
+	cd examples/go && CGO_CFLAGS="$(GO_CGO_CFLAGS)" $(GO) vet .
 
 # Copy the C sources into src/elixir/c_src/mojibake and the license into src/elixir (both
 # git-ignored) so the Hex package is self-contained

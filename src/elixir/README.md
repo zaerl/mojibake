@@ -16,7 +16,7 @@ handling avoids.)
 
 ```elixir
 def deps do
-  [{:mojibake, "~> 0.8"}]
+  [{:mojibake, "~> 0.9"}]
 end
 ```
 
