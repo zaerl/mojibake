@@ -25,7 +25,8 @@
 //
 // Character names, collation, IDNA, and the UTS #39 security data are compiled in by default.
 // Build with the tags mojibake_no_names, mojibake_no_collation, mojibake_no_idna, or
-// mojibake_no_security to leave them out; the functions that need them then return
+// mojibake_no_security to leave them out. Without names, [Name] and [Character] return a
+// placeholder such as "Codepoint U+00E9"; the functions that need the other features return
 // [ErrFeatureNotEnabled].
 package mojibake
 

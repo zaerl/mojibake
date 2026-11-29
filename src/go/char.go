@@ -289,9 +289,9 @@ func parseNumeric(field string, decimal, digit C.int) (NumericValue, bool) {
 // Character is the UnicodeData.txt record of a codepoint.
 type Character struct {
 	Codepoint rune
-	// Name is the character name, such as "LATIN SMALL LETTER E WITH ACUTE", or "" when the
-	// character has none or the library is built with the mojibake_no_names tag. Use
-	// [HangulSyllableName] for a Hangul syllable name that works without the name data.
+	// Name is the character name, such as "LATIN SMALL LETTER E WITH ACUTE". When the library
+	// is built with the mojibake_no_names tag, it is a placeholder such as "Codepoint U+00E9".
+	// Use [HangulSyllableName] for a Hangul syllable name that works without the name data.
 	Name string
 	// Category is the General_Category.
 	Category Category
@@ -339,7 +339,7 @@ func CharacterOf(r rune) (Character, error) {
 
 	character := Character{
 		Codepoint:      r,
-		Name:           characterName(field(raw.name[:])),
+		Name:           field(raw.name[:]),
 		Category:       Category(raw.category),
 		CombiningClass: uint8(raw.combining),
 		BidiClass:      BidiClass(raw.bidirectional),
@@ -366,16 +366,6 @@ func CharacterOf(r rune) (Character, error) {
 	return character, nil
 }
 
-// characterName drops the "Codepoint U+XXXX" placeholder that the library writes for some
-// characters when it is built without the name data.
-func characterName(name string) string {
-	if strings.HasPrefix(name, "Codepoint U+") {
-		return ""
-	}
-
-	return name
-}
-
 // CategoryOf returns the General_Category of r, [CategoryCn] when it is unassigned.
 func CategoryOf(r rune) Category {
 	character, err := CharacterOf(r)
@@ -387,7 +377,9 @@ func CategoryOf(r rune) Category {
 	return character.Category
 }
 
-// Name returns the character name of r, or "" when it has none.
+// Name returns the character name of r, or "" when it is unassigned or not a codepoint. When
+// the library is built with the mojibake_no_names tag, it returns a placeholder such as
+// "Codepoint U+00E9", as [CharacterOf] does.
 func Name(r rune) string {
 	character, _ := CharacterOf(r)
 

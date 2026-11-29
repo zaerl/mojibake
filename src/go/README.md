@@ -95,7 +95,7 @@ tags leave them out and map to the C `MJB_FEATURE_*` options:
 
 | Tag | Leaves out |
 | --- | --- |
-| `mojibake_no_names` | character names: `Character.Name` and `Name` return `""` |
+| `mojibake_no_names` | character names: `Character.Name` and `Name` return a placeholder such as `Codepoint U+00E9`, as in C++ and Rust |
 | `mojibake_no_collation` | DUCET collation: `Collate` and `Collator` return `ErrFeatureNotEnabled` |
 | `mojibake_no_idna` | UTS #46: `IDNAToASCII` and `IDNAToUnicode` return `ErrFeatureNotEnabled` |
 | `mojibake_no_security` | UTS #39: `ConfusableSkeleton`, `IsConfusable`, and `ResolvedScripts` return `ErrFeatureNotEnabled` |

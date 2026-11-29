@@ -65,14 +65,9 @@ func main() {
 	upper, _ := mojibake.ToUpper("istanbul", turkish)
 	fmt.Println("istanbul ->", upper)
 
-	// Character data. The name is empty when the library is built with -tags mojibake_no_names.
-	name := mojibake.Name(0x1F600)
-
-	if name == "" {
-		name = "unnamed"
-	}
-
-	fmt.Println("U+1F600 is", name)
+	// Character data. Built with -tags mojibake_no_names, the name is the placeholder
+	// "Codepoint U+1F600".
+	fmt.Println("U+1F600 is", mojibake.Name(0x1F600))
 
 	// Bidirectional text: the visual order of mixed left-to-right and right-to-left text
 	paragraph, _ := mojibake.NewParagraph("abc אבג", mojibake.DirectionAuto)

@@ -25,7 +25,7 @@ func requireFeature(t *testing.T, err error) {
 }
 
 func namesEnabled() bool {
-	return Name('A') != ""
+	return Name('A') == "LATIN CAPITAL LETTER A"
 }
 
 func TestUnitySources(t *testing.T) {
@@ -900,11 +900,22 @@ func TestFeatureDisabled(t *testing.T) {
 		t.Error("HangulSyllableName without names")
 	}
 
-	if name := Name('가'); name != "" && name != "HANGUL SYLLABLE GA" {
-		t.Errorf("Name(가) = %q", name)
+	// Without the name data, the library's placeholder is passed through, as in C++ and Rust.
+	if !namesEnabled() {
+		for r, want := range map[rune]string{
+			'é':     "Codepoint U+00E9",
+			'가':     "Codepoint U+AC00",
+			0x1F600: "Codepoint U+1F600",
+		} {
+			if got := Name(r); got != want {
+				t.Errorf("Name(%U) = %q, want %q", r, got, want)
+			}
+		}
+	} else if Name('가') != "HANGUL SYLLABLE GA" {
+		t.Errorf("Name(가) = %q", Name('가'))
 	}
 
-	if !namesEnabled() && (Name('é') != "" || Name('中') != "") {
-		t.Errorf("names without the name data: %q, %q", Name('é'), Name('中'))
+	if Name(0x0378) != "" || Name(-1) != "" {
+		t.Error("Name of an unassigned or invalid codepoint is not empty")
 	}
 }
