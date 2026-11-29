@@ -109,9 +109,9 @@ go build -tags mojibake_no_names,mojibake_no_collation ./...
 ## Building
 
 The package needs cgo, so `CGO_ENABLED=1` (the default for native builds) and a C11 compiler: GCC,
-Clang, or, on Windows, MinGW-w64 GCC (cgo does not support MSVC). Cross-compiling needs a C cross
-compiler in `CC`. The whole library is compiled as one translation unit, `mojibake.c`, which
-includes the sources in `src/`.
+Clang, or, on Windows, MinGW-w64 GCC, because cgo does not support MSVC. CI tests Windows with the
+UCRT64 GCC of MSYS2. Cross-compiling needs a C cross compiler in `CC`. The whole library is
+compiled as one translation unit, `mojibake.c`, which includes the sources in `src/`.
 
 The module is the repository root, `github.com/zaerl/mojibake`, so `go get` fetches the C sources
 with the package. For the same reason `go mod vendor` cannot vendor the package: it copies only the

@@ -187,6 +187,51 @@ jobs:
           GOEXPERIMENT: cgocheck2
         run: go test -race ./src/go
 
+  go-windows:
+    name: Test (Go / Windows / MinGW-w64)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: ./.github/actions/setup-unicode-test-data
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      # cgo does not support MSVC, so the C sources are compiled with MinGW-w64 GCC from MSYS2.
+      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2
+        id: msys2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc
+
+      - name: Put MinGW-w64 GCC on PATH
+        shell: pwsh
+        run: |
+          Add-Content -Path $env:GITHUB_PATH `
+            -Value (Join-Path '${{ steps.msys2.outputs.msys2-location }}' 'ucrt64\bin')
+
+      # gofmt and vet are platform-independent and run in the go job.
+      - name: Test Go package
+        env:
+          CC: gcc
+          CGO_ENABLED: '1'
+          CGO_CFLAGS: -O2 -g -Wall -Werror
+          NO_FEATURES: mojibake_no_names,mojibake_no_collation,mojibake_no_idna,mojibake_no_security
+        run: |
+          gcc --version
+          go env CC CGO_ENABLED
+          go test ./src/go
+          go test -tags "$NO_FEATURES" ./src/go
+          (cd examples/go && go run .)
+
   elixir-windows:
     name: Test (Elixir / Windows / MSVC)
     runs-on: windows-latest

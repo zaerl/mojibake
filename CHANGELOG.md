@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   bidi, collation, and IDNA conformance tests
 - A root `go.mod` for the `github.com/zaerl/mojibake` module, `make test-go`,
   `make -C examples example-go`, and a Go CI job
+- A Go CI job on Windows, with the C sources compiled by MinGW-w64 GCC from MSYS2
 
 ### Changed
 - Moved C++ tests to `tests/cpp`
