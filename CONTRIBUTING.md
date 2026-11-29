@@ -328,6 +328,12 @@ and with all of them off, with the C sources compiled with warnings as errors (`
 `make test-go ARGS="-run Conformance -v"`. Inside `src/go`, plain `go test` works too. CI also runs
 the tests with `-race` and `GOEXPERIMENT=cgocheck2`, which checks every pointer passed to C.
 
+On Windows, cgo needs GCC: MSVC is not supported. The `go-windows` CI job installs
+`mingw-w64-ucrt-x86_64-gcc` with MSYS2, puts its `ucrt64\bin` on `PATH`, and runs the tests with
+features on and off. To do the same locally, run `go test ./src/go` from a shell that has MinGW-w64
+GCC on `PATH`, for example the MSYS2 UCRT64 shell with Go installed. `make test-go` needs a POSIX
+shell and `make`, so it is not the Windows entry point.
+
 The module is the repository root (`go.mod`, module `github.com/zaerl/mojibake`), so the module
 zip that `go get` downloads holds the C sources in `src/` next to the package. Release tags such as
 `v0.9.0` are therefore also the Go module versions, and nothing needs vendoring or updating at
@@ -352,7 +358,6 @@ outgrows the name tables next to them.
 
 ### Not done yet
 
-- a Windows CI job. cgo needs MinGW-w64 GCC there, which the C library already supports
 - the `_into` variants, `mjb_set_allocator`, and streaming decoders over `mjb_decode_next`, if a
   use case appears
 
