@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Fixed
+
+## [0.9.0] - 2026-11-29
+Codename: [DEVICE CONTROL STRING]
+
+### Added
 - Go: a cgo package in `src/go` (`github.com/zaerl/mojibake/src/go`) that compiles the C library
   with the Go code, with normalization and quick checks, locale-aware casing, case folding,
   caseless matching, BCP 47 language tags, grapheme, word, sentence, and line-break iterators,
@@ -22,8 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Moved C++ tests to `tests/cpp`
-
-### Fixed
 
 ## [0.8.0] - 2026-11-17
 Codename: [\<control\>]
@@ -1137,7 +1144,8 @@ Codename [START OF HEADING]
 - WASM build support
 - Docker-based test environment
 
-[Unreleased]: https://github.com/zaerl/mojibake/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/zaerl/mojibake/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/zaerl/mojibake/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/zaerl/mojibake/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/zaerl/mojibake/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/zaerl/mojibake/compare/v0.5.1...v0.6.0

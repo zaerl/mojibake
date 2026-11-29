@@ -27,7 +27,7 @@ at https://mojibake.zaerl.com.
 ## Quick start
 
 In C, you don't need to install anything. There are two files (`mojibake.c`, `mojibake.h`) to add to your
-C/C++ project. Download it here [mojibake-amalgamation-080.zip](https://github.com/zaerl/mojibake/releases/download/v0.8.0/mojibake-amalgamation-080.zip).
+C/C++ project. Download it here [mojibake-amalgamation-090.zip](https://github.com/zaerl/mojibake/releases/download/v0.9.0/mojibake-amalgamation-090.zip).
 
 ```c
 #include <stdio.h>
@@ -185,7 +185,7 @@ include(FetchContent)
 FetchContent_Declare(
     Mojibake
     GIT_REPOSITORY https://github.com/zaerl/mojibake.git
-    GIT_TAG v0.8.0
+    GIT_TAG v0.9.0
 )
 FetchContent_MakeAvailable(Mojibake)
 
@@ -218,7 +218,7 @@ the raw FFI. `mojibake-rs` is the safe API, built mostly from extension traits o
 
 ```toml
 [dependencies]
-mojibake-rs = "0.8"
+mojibake-rs = "0.9"
 ```
 
 ```rust
