@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Go: a cgo package in `src/go` (`github.com/zaerl/mojibake/src/go`) that compiles the C library
+  with the Go code, with normalization and quick checks, locale-aware casing, case folding,
+  caseless matching, BCP 47 language tags, grapheme, word, sentence, and line-break iterators,
+  counts, prefixes, terminal width, encoding conversion with malformed-input policies, the
+  bidirectional algorithm, character data, scripts, blocks, planes, properties, text filters,
+  identifiers, emoji, collation, IDNA, confusables, resolved script sets, and Hangul. Build tags
+  leave out the optional features. It passes the Unicode normalization, segmentation, line-break,
+  bidi, collation, and IDNA conformance tests
+- A root `go.mod` for the `github.com/zaerl/mojibake` module, `make test-go`,
+  `make -C examples example-go`, and a Go CI job
 
 ### Changed
 - Moved C++ tests to `tests/cpp`

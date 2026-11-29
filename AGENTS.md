@@ -30,11 +30,14 @@ The repository contains:
   `mojibake` (safe API); see `src/rust/README.md`
 - an Elixir Mix package in `src/elixir/` that compiles the C library into a NIF
   (`c_src/mojibake_nif.c`, built through `elixir_make`); see `src/elixir/README.md`
+- a cgo Go package in `src/go/` (import path `github.com/zaerl/mojibake/src/go`, module at the
+  root `go.mod`) that compiles the C sources as one unit (`src/go/mojibake.c`); see
+  `src/go/README.md`
 - a native command-line client in `src/shell/`
 - an Emscripten/WASM module and TypeScript API in `src/wasm/`, plus a demo site in `src/site/`
 - a SwiftUI macOS/iOS demo app in `src/ui/Mojibake/` (Xcode project; not built by CMake or CI)
 - a generated single-file distribution in `build-amalgamation/`
-- consumer examples for C, C++, Python, Rust, and Zig in `examples/`
+- consumer examples for C, C++, Elixir, Go, Python, Rust, and Zig in `examples/`
 - conformance, unit, CLI, embedded-project, C++, Node, and browser tests, and a libFuzzer harness
 
 CMake is the underlying build system; the root `Makefile` is the normal POSIX entry point and
@@ -109,7 +112,7 @@ On Windows, `Makefile.nmake` has the same `test-data` target, which runs
 - `make amalgamation` - generate `mojibake.c`, `mojibake.h`, and `shell.c` in
   `build-amalgamation/`
 - `make -C examples` - build every consumer example (`example`, `example-cpp`, `example-python`,
-  `example-rust`, `example-zig`, and the `example-no-*` feature-disabled variants)
+  `example-rust`, `example-go`, `example-zig`, and the `example-no-*` feature-disabled variants)
 
 The CMake options are `MJB_BUILD_CPP`, `MJB_BUILD_WASM`, `MJB_BUILD_CLI`, `MJB_BUILD_TESTS`,
 `MJB_INSTALL`, `MJB_USE_ASAN`, `MJB_USE_UBSAN`, `MJB_WARNINGS_AS_ERRORS`,
@@ -160,6 +163,8 @@ finishing:
   the Elixir code and the NIF's C sources
 - `make package-elixir` - vendor the C sources into `src/elixir/c_src/mojibake/`, build the Hex
   package, and check that the unpacked package compiles and loads (nothing is published)
+- `make test-go` - run gofmt, go vet, and the Go package's tests (including the Unicode
+  conformance files) with features on and off, with `-Wall -Werror` for the cgo C sources
 - `make test-docker` - build and test in the Alpine Linux container
 - `FUZZ_TIME=60 make fuzz` - fuzz the public API with libFuzzer in Docker (`fuzz/fuzz.c`)
 
@@ -292,6 +297,10 @@ Key public headers are `src/mojibake.h`, `src/unicode.h`, and `src/locales.h`. O
 
 - `src/shell/` - the CLI (`main.c`, `shell.c`, one file per command group in `commands/`)
 - `src/wasm/` - TypeScript wrapper (`index.ts`), synced WASM artifacts, and API tests
+- `src/go/` - Go package: one Go file per area (`text.go`, `segment.go`, `char.go`, `bidi.go`,
+  ...), `shim.h` (C helpers that keep Go pointers out of Go-allocated structs), `mojibake.c` (the
+  unity build of `src/*.c`, kept in sync with `src/CMakeLists.txt` by `TestUnitySources`), and
+  `feature_no_*.go` (the `mojibake_no_*` build tags)
 - `src/elixir/` - Elixir package: `lib/` (Elixir API; `lib/mojibake/unicode_data.ex` is
   generated), `c_src/mojibake_nif.c` (NIF), `Makefile` (NIF build), and `test/` (ExUnit and
   conformance tests)
@@ -410,3 +419,4 @@ validation commands were run:
 | Rust packaging, or the C source file set | `make package-rust` |
 | Elixir package, or C enums and statuses the NIF maps to atoms | `make test-elixir` |
 | Elixir packaging, or the C source file set | `make package-elixir` |
+| Go package, the C source file set, or C enums it binds | `make test-go` |

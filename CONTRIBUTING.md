@@ -308,6 +308,54 @@ To release the crates:
 - route `mjb_set_allocator` through `std::alloc`. `mjb_realloc` and `mjb_free` already pass the
   exact block size that `Layout` needs, so owned results could become `String`s without a copy
 
+## Go package
+
+The Go package lives in `src/go/`; its user-facing documentation is
+[src/go/README.md](src/go/README.md). It needs Go 1.23 or newer (the `go` directive of `go.mod`)
+and a C compiler.
+
+### Building and testing
+
+From the repository root:
+
+```sh
+make test-go
+```
+
+This checks `gofmt`, runs `go vet`, and runs the tests and examples with all optional features on
+and with all of them off, with the C sources compiled with warnings as errors (`GO_CFLAGS`,
+`-O2 -g -Wall -Werror` by default). Extra `go test` flags go in `ARGS`, for example
+`make test-go ARGS="-run Conformance -v"`. Inside `src/go`, plain `go test` works too. CI also runs
+the tests with `-race` and `GOEXPERIMENT=cgocheck2`, which checks every pointer passed to C.
+
+The module is the repository root (`go.mod`, module `github.com/zaerl/mojibake`), so the module
+zip that `go get` downloads holds the C sources in `src/` next to the package. Release tags such as
+`v0.9.0` are therefore also the Go module versions, and nothing needs vendoring or updating at
+release time. `examples/go` has its own `go.mod`, with a `replace` that points at the checkout, so
+it stays out of the published module; build it with `make -C examples example-go`.
+
+cgo compiles every `.c` file in the package directory, so `src/go/mojibake.c` includes the library
+sources, `mojibake.c` first, as one translation unit, like the amalgamation. `TestUnitySources`
+fails when its list differs from the `SOURCES` block of `src/CMakeLists.txt`; add new sources to
+both. The optional features are the `mojibake_no_*` build tags of `feature_no_*.go`, which add
+`-DMJB_FEATURE_*=0` to the cgo flags.
+
+`shim.h` holds the static inline C helpers that the Go files call. They take a Go string or byte
+slice as a pointer and a length and build the `mjb_text` on the C stack, because the cgo pointer
+rules forbid passing Go memory that holds a Go pointer. When a transform borrows its input
+(`mjb_result.owned` is false), the helper clears the output pointer, and the Go side returns its
+own input instead.
+
+The Go constants of `Category`, `BidiClass`, `DecompositionType`, and the other enums are bound to
+the C enum values, and compile-time checks at the end of `char.go` fail the build when a C enum
+outgrows the name tables next to them.
+
+### Not done yet
+
+- a Windows CI job. cgo needs MinGW-w64 GCC there, which the C library already supports
+- the `_into` variants, `mjb_set_allocator`, and streaming decoders over `mjb_decode_next`, if a
+  use case appears
+
 ## Elixir package
 
 The Elixir package lives in `src/elixir/`; its user-facing documentation is
