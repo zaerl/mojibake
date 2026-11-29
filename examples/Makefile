@@ -7,6 +7,7 @@ CFLAGS ?= -O3
 CXXFLAGS ?= -O3
 CARGO ?= cargo
 ELIXIR ?= elixir
+GO ?= go
 ZIG ?= zig
 
 FEATURE_CHARACTER_NAMES ?= 1
@@ -123,6 +124,19 @@ example-rust: | $(EXAMPLE_BUILD_DIR)
 example-elixir:
 	$(ELIXIR) elixir/example.exs
 
+# Compile the Go example program. cgo compiles the C sources in ../src with the package. The
+# FEATURE_* variables map to the package's mojibake_no_* build tags.
+comma = ,
+GO_TAGS = $(subst $(eval) ,$(comma),$(strip \
+	$(if $(filter 0,$(FEATURE_CHARACTER_NAMES)),mojibake_no_names) \
+	$(if $(filter 0,$(FEATURE_COLLATION)),mojibake_no_collation) \
+	$(if $(filter 0,$(FEATURE_IDNA)),mojibake_no_idna) \
+	$(if $(filter 0,$(FEATURE_SECURITY)),mojibake_no_security)))
+
+example-go: | $(EXAMPLE_BUILD_DIR)
+	cd go && $(GO) build -tags "$(GO_TAGS)" \
+		-o ../$(EXAMPLE_BUILD_DIR)/example-go$(if $(filter Windows_NT,$(OS)),.exe) .
+
 # Compile the Zig example program
 example-zig: $(ZIG_EXAMPLE_DEPS) | $(EXAMPLE_BUILD_DIR)
 	$(ZIG) build-exe --dep mojibake -I $(AMALGAMATION_DIR) $(AMALGAMATION_SOURCE) \
@@ -169,6 +183,6 @@ $(AMALGAMATION_HEADER) $(AMALGAMATION_SOURCE):
 clean:
 	rm -rf $(EXAMPLE_BUILD_DIR)
 
-.PHONY: all example example-cpp example-elixir example-python example-rust example-zig \
+.PHONY: all example example-cpp example-elixir example-go example-python example-rust example-zig \
 	example-no-character-names example-no-collation example-no-idna \
 	example-no-security example-no-features clean

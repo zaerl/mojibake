@@ -222,7 +222,7 @@ test-data:
 	test-features test-sanitizers test-minimal test-cpp test-cpp-minimal test-asan \
 	test-ubsan test-no-names test-no-collation test-no-idna test-no-security test-wasm \
 	ctest ctest-cpp test-rust vendor-rust package-rust test-elixir vendor-elixir \
-	package-elixir test-docker
+	package-elixir test-go test-docker
 
 # Run tests
 test: $(UNICODE_DATA) test-data
@@ -373,6 +373,21 @@ test-elixir: test-data
 		mix test --warnings-as-errors $(ARGS)
 	cd src/elixir && CFLAGS="$(ELIXIR_CFLAGS)" mix docs --warnings-as-errors
 
+# Run the Go package's tests, conformance files included, with every optional feature on and then
+# off, plus gofmt, go vet, and warning-free cgo compilation. Needs Go and a C compiler.
+GO ?= go
+GO_CFLAGS ?= -O2 -g -Wall -Werror
+GO_NO_FEATURES = mojibake_no_names,mojibake_no_collation,mojibake_no_idna,mojibake_no_security
+
+test-go: test-data
+	@unformatted="$$(gofmt -l src/go examples/go)"; \
+		if [ -n "$$unformatted" ]; then echo "gofmt needed:"; echo "$$unformatted"; exit 1; fi
+	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) vet ./src/go
+	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) vet -tags $(GO_NO_FEATURES) ./src/go
+	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) test $(ARGS) ./src/go
+	CGO_CFLAGS="$(GO_CFLAGS)" $(GO) test -tags $(GO_NO_FEATURES) $(ARGS) ./src/go
+	cd examples/go && CGO_CFLAGS="$(GO_CFLAGS)" $(GO) vet .
+
 # Copy the C sources into src/elixir/c_src/mojibake and the license into src/elixir (both
 # git-ignored) so the Hex package is self-contained
 vendor-elixir:
@@ -469,6 +484,7 @@ help:
 	@echo "  test-elixir             - Test the Elixir package in src/elixir with mix"
 	@echo "  vendor-elixir           - Copy the C sources into the Elixir package"
 	@echo "  package-elixir          - Vendor, build and check the Elixir Hex package"
+	@echo "  test-go                 - Test the Go package in src/go with go test"
 	@echo "  generate                - Regenerate source files"
 	@echo "  generate-locale         - Generate locale file"
 	@echo "  generate-site           - Generate site"

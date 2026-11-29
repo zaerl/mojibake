@@ -145,6 +145,48 @@ jobs:
         if: matrix.latest && runner.os == 'Linux'
         run: make package-elixir
 
+  go:
+    name: Test (Go ${{ matrix.go }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Keep the minimum in sync with the go directive of go.mod.
+          - { os: ubuntu-latest, go: '1.23', latest: false }
+          - { os: ubuntu-latest, go: stable, latest: true }
+          - { os: macos-latest, go: stable, latest: true }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: ./.github/actions/setup-unicode-test-data
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+
+      - name: Test Go package
+        if: matrix.latest
+        run: make test-go
+
+      # gofmt and vet change between releases, so the oldest supported release only builds the
+      # package and runs the tests.
+      - name: Test Go package (minimum version)
+        if: ${{ !matrix.latest }}
+        env:
+          NO_FEATURES: mojibake_no_names,mojibake_no_collation,mojibake_no_idna,mojibake_no_security
+        run: |
+          go test ./src/go
+          go test -tags "$NO_FEATURES" ./src/go
+
+      - name: Test Go package with the race detector and strict cgo pointer checks
+        if: matrix.latest && runner.os == 'Linux'
+        env:
+          GOEXPERIMENT: cgocheck2
+        run: go test -race ./src/go
+
   elixir-windows:
     name: Test (Elixir / Windows / MSVC)
     runs-on: windows-latest

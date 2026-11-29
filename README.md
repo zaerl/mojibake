@@ -3,8 +3,8 @@
 [![Test](https://github.com/zaerl/mojibake/actions/workflows/test.yml/badge.svg)](https://github.com/zaerl/mojibake/actions/workflows/test.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13557/badge)](https://www.bestpractices.dev/projects/13557)
 
-**Mojibake** is a small, fast, self-contained Unicode library written in C11. It gives C, C++, Rust
-and Elixir programs normalization, case mapping, segmentation, bidirectional text, collation, IDNA,
+**Mojibake** is a small, fast, self-contained Unicode library written in C11. It gives C, C++, Rust,
+Elixir, and Go programs normalization, case mapping, segmentation, bidirectional text, collation, IDNA,
 emoji, confusable detection, and the full Unicode Character Database, all in one source file and one
 header, with zero dependencies. It is released under the MIT License. Live demo and API reference
 at https://mojibake.zaerl.com.
@@ -254,6 +254,24 @@ Run `make test-elixir` to test it. See
 [src/elixir/README.md](https://github.com/zaerl/mojibake/blob/main/src/elixir/README.md) for the
 API and design.
 
+### Go package
+
+`src/go` is a cgo package that compiles the C library with the Go code, so `go get` is all it
+takes:
+
+```go
+import mojibake "github.com/zaerl/mojibake/src/go"
+
+turkish, _ := mojibake.ParseLocale("tr")
+upper, _ := mojibake.ToUpper("istanbul", turkish) // "İSTANBUL"
+words := slices.Collect(mojibake.Words("Hello, world!")) // "Hello" "," " " "world" "!"
+short := mojibake.TruncateToWidth("日本語", mojibake.WidthNarrow, 5) // "日本"
+```
+
+Run `make test-go` to test it. See
+[src/go/README.md](https://github.com/zaerl/mojibake/blob/main/src/go/README.md) for the API and
+design.
+
 ### WebAssembly and TypeScript
 
 `src/wasm` packages the library compiled with Emscripten behind a typed TypeScript API for Node and
@@ -359,6 +377,7 @@ Continuous integration covers:
   crates
 - [src/elixir/README.md](https://github.com/zaerl/mojibake/blob/main/src/elixir/README.md): the
   Elixir package
+- [src/go/README.md](https://github.com/zaerl/mojibake/blob/main/src/go/README.md): the Go package
 - [INSTALL.md](https://github.com/zaerl/mojibake/blob/main/INSTALL.md): installing as a CMake
   package
 - [TESTS.md](https://github.com/zaerl/mojibake/blob/main/TESTS.md): test coverage and the Unicode
