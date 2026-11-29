@@ -13,14 +13,14 @@ This skill adds test assertions, or a new test case, to the Mojibake test suite.
 ## Test Structure
 
 - C tests live in `tests/` and mirror the source module: `src/<module>.c` -> `tests/<module>.c`.
-  C++ wrapper tests live in `tests/ext/cpp/`.
+  C++ wrapper tests live in `tests/cpp/`.
 - Tests use the vendored Attractor framework (`tests/attractor.h`, do not edit it) through
   `tests/test.h`.
 - A test case is defined with `ATT_TEST(name) { ... }`. The macro registers the case before
   `main()` runs, so nothing has to be declared in `tests/test.h` or listed in `tests/test.c`.
   Most files have exactly one `ATT_TEST`, named after the file with `-` replaced by `_`
   (`tests/break-word.c` -> `ATT_TEST(break_word)`), and call `static` helper functions from it.
-- `tests/example.c` and `tests/ext/cpp/example.cpp` are generated from the examples in
+- `tests/example.c` and `tests/cpp/example.cpp` are generated from the examples in
   `utils/generate/functions.ts`. Never edit them; change the example there and run
   `make generate`.
 
@@ -53,7 +53,7 @@ This skill adds test assertions, or a new test case, to the Mojibake test suite.
      - Add it to `TEST_SOURCES` in `tests/CMakeLists.txt`.
      - Add a CTest entry next to the others:
        `mjb_add_test("Display Name" test_name ${CMAKE_CURRENT_LIST_LINE})`.
-   - For C++ wrapper tests, use `tests/ext/cpp/<topic>.cpp` with `ATT_TEST(cpp_<topic>)`,
+   - For C++ wrapper tests, use `tests/cpp/<topic>.cpp` with `ATT_TEST(cpp_<topic>)`,
      `#include "../../../src/cpp/mojibake.hpp"` and `#include "../../test.h"`, and register the
      file in the `MJB_TEST_CPP_WRAPPER` block of `tests/CMakeLists.txt`.
 
